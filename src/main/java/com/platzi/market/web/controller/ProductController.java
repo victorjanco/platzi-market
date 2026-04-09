@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 //@CrossOrigin(origins = "http://127.0.0.1:5173", maxAge = 3600)
-//@CrossOrigin(origins = "*", maxAge = 3600)
+@CrossOrigin(origins = "*", maxAge = 3600)
 @RestController
 @RequestMapping("/products")
 public class ProductController {
@@ -41,6 +41,11 @@ public class ProductController {
     }
     @PostMapping("/save")
     public ResponseEntity<Product> save(@RequestBody Product product){
+        return new ResponseEntity<>(productService.save(product), HttpStatus.CREATED);
+    }
+
+    @PutMapping("/update")
+    public ResponseEntity<Product> update(@RequestBody Product product){
         return new ResponseEntity<>(productService.save(product), HttpStatus.CREATED);
     }
     @DeleteMapping("/delete/{id}")
