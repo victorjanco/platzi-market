@@ -1,21 +1,23 @@
 package com.platzi.market.persistence;
 
+import com.platzi.market.application.port.out.PurchasePersistencePort;
 import com.platzi.market.domain.Purchase;
-import com.platzi.market.domain.repository.PurchaseRepository;
 import com.platzi.market.persistence.crud.CompraCrudRepository;
 import com.platzi.market.persistence.entity.Compra;
 import com.platzi.market.persistence.mapper.PurchaseMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 @Repository
-public class ComprasRepository implements PurchaseRepository {
-    @Autowired
-    private CompraCrudRepository compraCrudRepository;
-    @Autowired
-    private PurchaseMapper mapper;
+public class ComprasRepository implements PurchasePersistencePort {
+    private final CompraCrudRepository compraCrudRepository;
+    private final PurchaseMapper mapper;
+
+    public ComprasRepository(CompraCrudRepository compraCrudRepository, PurchaseMapper mapper) {
+        this.compraCrudRepository = compraCrudRepository;
+        this.mapper = mapper;
+    }
 
     @Override
     public List<Purchase> getAll() {

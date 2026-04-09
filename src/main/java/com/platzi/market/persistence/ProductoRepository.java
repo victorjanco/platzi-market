@@ -1,22 +1,24 @@
 package com.platzi.market.persistence;
 
+import com.platzi.market.application.port.out.ProductPersistencePort;
 import com.platzi.market.domain.Product;
-import com.platzi.market.domain.repository.ProductRepository;
 import com.platzi.market.persistence.crud.ProductoCrudRepository;
 import com.platzi.market.persistence.entity.Producto;
 import com.platzi.market.persistence.mapper.ProductMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class ProductoRepository implements ProductRepository {
-    @Autowired
-    private ProductoCrudRepository productoCrudRepository;
-    @Autowired
-    private ProductMapper mapper;
+public class ProductoRepository implements ProductPersistencePort {
+    private final ProductoCrudRepository productoCrudRepository;
+    private final ProductMapper mapper;
+
+    public ProductoRepository(ProductoCrudRepository productoCrudRepository, ProductMapper mapper) {
+        this.productoCrudRepository = productoCrudRepository;
+        this.mapper = mapper;
+    }
 
     @Override
     public List<Product> getAll(){

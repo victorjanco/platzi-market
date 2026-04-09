@@ -1,21 +1,23 @@
 package com.platzi.market.persistence;
 
+import com.platzi.market.application.port.out.CategoryPersistencePort;
 import com.platzi.market.domain.Category;
-import com.platzi.market.domain.repository.CategoryRepository;
 import com.platzi.market.persistence.crud.CategoriaCrudRepository;
 import com.platzi.market.persistence.entity.Categoria;
 import com.platzi.market.persistence.mapper.CategoryMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 @Repository
-public class CategoriaRepository implements CategoryRepository {
-    @Autowired
-    private CategoriaCrudRepository categoriaCrudRepository;
-    @Autowired
-    private CategoryMapper mapper;
+public class CategoriaRepository implements CategoryPersistencePort {
+    private final CategoriaCrudRepository categoriaCrudRepository;
+    private final CategoryMapper mapper;
+
+    public CategoriaRepository(CategoriaCrudRepository categoriaCrudRepository, CategoryMapper mapper) {
+        this.categoriaCrudRepository = categoriaCrudRepository;
+        this.mapper = mapper;
+    }
     @Override
     public List<Category> getAll() {
         List<Categoria> categorias = (List<Categoria>) categoriaCrudRepository.findAll();
@@ -36,6 +38,6 @@ public class CategoriaRepository implements CategoryRepository {
 
     @Override
     public void delete(int categoryId) {
-
+        categoriaCrudRepository.deleteById(categoryId);
     }
 }
